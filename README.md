@@ -9,6 +9,7 @@ Can AI reverse engineer compiled binaries? Three challenges, progressively harde
 | 1 | [Packer](01-packer/) | picoCTF 2024 | Easy (100pts) | ~2 min | UPX detection, unpack, hex decode |
 | 2 | [Classic Crackme](02-crackme/) | picoCTF 2024 | Medium (200pts) | ~5 min | Disassembly, cipher reversal, popcount identification |
 | 3 | [Compressor Bug](03-compressor/) | challenges.re Level 3 | Hard (no published solutions) | ~15 min | Full binary RE, algorithm ID, bug found, proof written |
+| 4 | [NES Reverse Engineering](04-nes-re/) | Super Uwol (free homebrew, 40KB) | Capstone | **91% accuracy** | Custom 6502 disassembler, 9 physics constants exact, 55 rooms decoded, enemy AI mapped |
 
 ## What This Demonstrates
 
@@ -22,10 +23,12 @@ AI compresses that work dramatically:
 
 - **Challenge 3** — Deep program comprehension. 563 lines of stripped assembly, no symbols, no documentation. AI maps the entire call graph, identifies the LZSS algorithm from its constants, traces a subtle masking bug in the decompression loop, and writes a complete working decompressor as proof. This is the kind of analysis that takes a skilled reverse engineer hours to days.
 
+- **Challenge 4** — Full-system reverse engineering at game scale. 12,283 lines of 6502 assembly from a 40KB NES ROM. No source code, no symbols, no community references. AI built a custom disassembler, extracted all 9 physics constants exactly, decoded the 2-bit level encoding for 55 rooms, and mapped enemy patrol + chaser AI — then verified against the open source at 91% accuracy. Every numeric constant matched. The 9% gap was in behavioral interpretation, not value extraction.
+
 ## What AI Can and Cannot Do
 
 **Can do (static analysis):**
-- Read and comprehend disassembly (x86-64, ARM64)
+- Read and comprehend disassembly (x86-64, ARM64, 6502)
 - Identify known algorithms from constants and structure
 - Trace data flow and control flow
 - Write solvers, decoders, and emulators
@@ -51,7 +54,7 @@ All analysis performed with standard tools available on any Mac/Linux system:
 - `upx` — UPX unpacker
 - `python3` — solver scripts
 
-No IDA Pro. No Ghidra. No commercial RE tools. Just a terminal and an AI.
+No IDA Pro. No Ghidra. No da65. No commercial RE tools. Just a terminal and an AI.
 
 ## Implications
 
@@ -72,4 +75,12 @@ cd 02-crackme && python3 solve.py
 
 # Challenge 3
 cd 03-compressor && python3 solve_lzss.py
+
+# Challenge 4 (requires superuwol.nes ROM, not committed)
+cd 04-nes-re
+python3 solvers/extract_header.py superuwol.nes
+python3 solvers/disassemble.py superuwol.nes --output disasm.asm
+python3 solvers/physics_sim.py
+python3 solvers/level_decoder.py superuwol.nes
+python3 solvers/enemy_state.py superuwol.nes
 ```

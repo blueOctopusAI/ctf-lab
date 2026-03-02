@@ -1,0 +1,22 @@
+# ROM files (copyrighted, never commit)
+*.nes
+*.prg
+*.chr
+
+# Disassembly output
+*.asm
+
+# FCEUX Code/Data Logger
+*.cdl
+
+# Ghidra project files
+*.gzf
+*.rep/
+
+# Python
+__pycache__/
+*.pyc
+
+# Generated plots/images
+*.png
+*.pdf
